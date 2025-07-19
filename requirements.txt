@@ -1,0 +1,9 @@
+ipdb==0.13.13
+numpy==2.2.6
+opencv_contrib_python==4.10.0.84
+opencv_python==4.10.0.84
+opencv_python_headless==4.10.0.84
+pandas==2.3.1
+scipy==1.15.3
+tqdm==4.67.1
+ultralytics==8.3.153
