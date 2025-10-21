@@ -6,12 +6,22 @@ import pickle
 import numpy as np
 from tqdm import tqdm
 from scipy.spatial.distance import euclidean
+import torch
 sys.path.append('../')
 from utils import get_center_of_bbox, get_feet_position
 
 class PlayerTracker:
     def __init__(self, model_path, court_annotations=None, max_reassignment_distance=80, hist_compare_method=cv2.HISTCMP_CORREL):
         self.model = YOLO(model_path)
+        
+        # Forzar uso de GPU si está disponible
+        self.device = 'cuda' if torch.cuda.is_available() else 'cpu'
+        self.model.to(self.device)
+        
+        print(f"🔧 PlayerTracker inicializado en: {self.device.upper()}")
+        if self.device == 'cuda':
+            print(f"   GPU: {torch.cuda.get_device_name(0)}")
+        
         self.raw_court_annotations = court_annotations
         self.court_polygon = None
         self.last_known_players = {}  # id -> center
@@ -69,7 +79,7 @@ class PlayerTracker:
         return player_detections
 
     def detect_frame(self, frame):
-        results = self.model.track(frame, persist=True, verbose=False)[0]
+        results = self.model.track(frame, persist=True, verbose=False, device=self.device)[0]
         id_name_dict = results.names
 
         current_raw = {}

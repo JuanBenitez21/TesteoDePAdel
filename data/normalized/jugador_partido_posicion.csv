@@ -1,0 +1,173 @@
+﻿id_jugador,id_partido,equipo,posicion,nombre_jugador
+1,17.0,2,IZQUIERDA,Andrea Julieth Sosa Rodriguez
+1,23.0,2,IZQUIERDA,Andrea Julieth Sosa Rodriguez
+1,29.0,1,DERECHA,Andrea Julieth Sosa Rodriguez
+1,30.0,1,IZQUIERDA,Andrea Julieth Sosa Rodriguez
+2,6.0,1,DERECHA,Carlos Felipe Andrade Saenz 
+3,1.0,2,IZQUIERDA,Carlos Felipe Andrade Sáenz 
+3,19.0,2,DERECHA,Carlos Felipe Andrade Sáenz 
+3,21.0,2,DERECHA,Carlos Felipe Andrade Sáenz 
+3,25.0,2,DERECHA,Carlos Felipe Andrade Sáenz 
+4,1.0,1,IZQUIERDA,Cristian Stevan Soto Zapata
+4,15.0,1,IZQUIERDA,Cristian Stevan Soto Zapata
+4,32.0,1,IZQUIERDA,Cristian Stevan Soto Zapata
+4,41.0,2,IZQUIERDA,Cristian Stevan Soto Zapata
+4,42.0,2,IZQUIERDA,Cristian Stevan Soto Zapata
+5,5.0,2,DERECHA,César Camilo Díaz Cufiño
+5,9.0,2,DERECHA,César Camilo Díaz Cufiño
+5,14.0,2,DERECHA,César Camilo Díaz Cufiño
+5,24.0,2,IZQUIERDA,César Camilo Díaz Cufiño
+5,30.0,2,DERECHA,César Camilo Díaz Cufiño
+6,5.0,2,IZQUIERDA,Daniel Gutierrez 
+6,7.0,1,IZQUIERDA,Daniel Gutierrez 
+6,21.0,1,DERECHA,Daniel Gutierrez 
+6,26.0,1,IZQUIERDA,Daniel Gutierrez 
+7,6.0,2,IZQUIERDA,David Santiago Medina Buitrago
+7,19.0,1,DERECHA,David Santiago Medina Buitrago
+7,28.0,2,DERECHA,David Santiago Medina Buitrago
+7,33.0,1,DERECHA,David Santiago Medina Buitrago
+7,40.0,2,IZQUIERDA,David Santiago Medina Buitrago
+8,31.0,1,IZQUIERDA,David Santiago Murcia Barrera 
+8,33.0,2,IZQUIERDA,David Santiago Murcia Barrera 
+8,36.0,1,IZQUIERDA,David Santiago Murcia Barrera 
+8,41.0,1,IZQUIERDA,David Santiago Murcia Barrera 
+9,3.0,2,DERECHA,Fermin Alejandro Escalona Guillen
+9,6.0,2,DERECHA,Fermin Alejandro Escalona Guillen
+9,13.0,1,DERECHA,Fermin Alejandro Escalona Guillen
+9,17.0,1,IZQUIERDA,Fermin Alejandro Escalona Guillen
+9,19.0,1,IZQUIERDA,Fermin Alejandro Escalona Guillen
+10,5.0,1,IZQUIERDA,Isabella Buitrago Hurtado
+10,11.0,2,IZQUIERDA,Isabella Buitrago Hurtado
+10,22.0,2,IZQUIERDA,Isabella Buitrago Hurtado
+10,26.0,1,DERECHA,Isabella Buitrago Hurtado
+10,31.0,1,DERECHA,Isabella Buitrago Hurtado
+11,7.0,1,DERECHA,Jaime Andres Castillo Alvarez
+11,18.0,2,IZQUIERDA,Jaime Andres Castillo Alvarez
+11,23.0,1,DERECHA,Jaime Andres Castillo Alvarez
+11,33.0,1,IZQUIERDA,Jaime Andres Castillo Alvarez
+11,37.0,1,IZQUIERDA,Jaime Andres Castillo Alvarez
+12,3.0,2,IZQUIERDA,Jonatan Nicolas Marmolejo Lopez 
+12,18.0,1,IZQUIERDA,Jonatan Nicolas Marmolejo Lopez 
+12,28.0,1,IZQUIERDA,Jonatan Nicolas Marmolejo Lopez 
+12,40.0,2,DERECHA,Jonatan Nicolas Marmolejo Lopez 
+13,5.0,1,DERECHA,Jorge Enrique Lugo Lopez
+13,21.0,2,IZQUIERDA,Jorge Enrique Lugo Lopez
+13,24.0,1,DERECHA,Jorge Enrique Lugo Lopez
+13,35.0,2,DERECHA,Jorge Enrique Lugo Lopez
+13,38.0,2,IZQUIERDA,Jorge Enrique Lugo Lopez
+14,1.0,1,DERECHA,Juan Pablo Aponte Veloza 
+14,4.0,2,DERECHA,Juan Pablo Aponte Veloza 
+14,20.0,2,DERECHA,Juan Pablo Aponte Veloza 
+14,21.0,1,IZQUIERDA,Juan Pablo Aponte Veloza 
+14,44.0,1,IZQUIERDA,Juan Pablo Aponte Veloza 
+15,11.0,1,DERECHA,Juan Pablo Benitez Bernal
+15,13.0,2,IZQUIERDA,Juan Pablo Benitez Bernal
+15,30.0,2,IZQUIERDA,Juan Pablo Benitez Bernal
+15,31.0,2,IZQUIERDA,Juan Pablo Benitez Bernal
+15,37.0,2,IZQUIERDA,Juan Pablo Benitez Bernal
+16,13.0,2,DERECHA,Juan Pablo Vargas Jiménez 
+16,17.0,2,DERECHA,Juan Pablo Vargas Jiménez 
+16,20.0,1,DERECHA,Juan Pablo Vargas Jiménez 
+16,39.0,2,IZQUIERDA,Juan Pablo Vargas Jiménez 
+16,40.0,1,IZQUIERDA,Juan Pablo Vargas Jiménez 
+17,18.0,1,DERECHA,Juliana Beltrán Díaz 
+17,22.0,1,DERECHA,Juliana Beltrán Díaz 
+17,25.0,1,IZQUIERDA,Juliana Beltrán Díaz 
+17,36.0,1,DERECHA,Juliana Beltrán Díaz 
+17,44.0,2,DERECHA,Juliana Beltrán Díaz 
+18,4.0,1,IZQUIERDA,Luis Jorge Garcia Camargo
+18,12.0,2,DERECHA,Luis Jorge Garcia Camargo
+18,27.0,2,IZQUIERDA,Luis Jorge Garcia Camargo
+18,29.0,2,DERECHA,Luis Jorge Garcia Camargo
+18,32.0,1,DERECHA,Luis Jorge Garcia Camargo
+19,2.0,1,IZQUIERDA,Luis Mario Ramirez Munoz
+19,6.0,1,IZQUIERDA,Luis Mario Ramirez Munoz
+19,44.0,2,IZQUIERDA,Luis Mario Ramirez Munoz
+20,11.0,1,IZQUIERDA,Luis Mario Ramirez Muñoz
+20,14.0,2,IZQUIERDA,Luis Mario Ramirez Muñoz
+21,10.0,1,DERECHA,Maria Fernanda Tamayo Lopez
+21,16.0,2,DERECHA,Maria Fernanda Tamayo Lopez
+21,25.0,1,DERECHA,Maria Fernanda Tamayo Lopez
+21,39.0,2,DERECHA,Maria Fernanda Tamayo Lopez
+21,44.0,1,DERECHA,Maria Fernanda Tamayo Lopez
+22,3.0,1,DERECHA,María José Cifuentes 
+22,14.0,1,IZQUIERDA,María José Cifuentes 
+22,15.0,2,IZQUIERDA,María José Cifuentes 
+22,19.0,2,IZQUIERDA,María José Cifuentes 
+22,35.0,1,IZQUIERDA,María José Cifuentes 
+23,8.0,2,IZQUIERDA,Nicolas Navarro 
+23,26.0,2,DERECHA,Nicolas Navarro 
+23,37.0,1,DERECHA,Nicolas Navarro 
+23,38.0,1,IZQUIERDA,Nicolas Navarro 
+23,39.0,1,IZQUIERDA,Nicolas Navarro 
+24,27.0,1,IZQUIERDA,Nicole Lizarazo
+24,29.0,1,IZQUIERDA,Nicole Lizarazo
+24,35.0,2,IZQUIERDA,Nicole Lizarazo
+24,37.0,2,DERECHA,Nicole Lizarazo
+24,41.0,2,DERECHA,Nicole Lizarazo
+25,2.0,2,IZQUIERDA,Nikol sofia avendano
+26,10.0,2,IZQUIERDA,Nikol sofia avendaño
+26,17.0,1,DERECHA,Nikol sofia avendaño
+26,27.0,2,DERECHA,Nikol sofia avendaño
+26,34.0,2,IZQUIERDA,Nikol sofia avendaño
+27,4.0,1,DERECHA,Rafael Andres Salcedo Valdivieso
+27,14.0,1,DERECHA,Rafael Andres Salcedo Valdivieso
+27,28.0,1,DERECHA,Rafael Andres Salcedo Valdivieso
+27,36.0,2,DERECHA,Rafael Andres Salcedo Valdivieso
+28,8.0,1,DERECHA,Samuel Andrés Rodríguez Ulloa
+28,16.0,1,DERECHA,Samuel Andrés Rodríguez Ulloa
+28,23.0,2,DERECHA,Samuel Andrés Rodríguez Ulloa
+28,31.0,2,DERECHA,Samuel Andrés Rodríguez Ulloa
+28,34.0,2,DERECHA,Samuel Andrés Rodríguez Ulloa
+29,2.0,1,DERECHA,Santiago Gutierrez de Pineres
+30,9.0,1,IZQUIERDA,Santiago Gutiérrez de Piñeres Barbosa  
+30,18.0,2,DERECHA,Santiago Gutiérrez de Piñeres Barbosa  
+30,22.0,2,DERECHA,Santiago Gutiérrez de Piñeres Barbosa  
+30,38.0,2,DERECHA,Santiago Gutiérrez de Piñeres Barbosa  
+31,1.0,2,DERECHA,Santiago Navarro Cuy
+31,4.0,2,IZQUIERDA,Santiago Navarro Cuy
+31,7.0,2,IZQUIERDA,Santiago Navarro Cuy
+31,20.0,1,IZQUIERDA,Santiago Navarro Cuy
+31,34.0,1,IZQUIERDA,Santiago Navarro Cuy
+32,9.0,1,DERECHA,Santiago Peña Beltran
+32,12.0,1,DERECHA,Santiago Peña Beltran
+32,16.0,1,IZQUIERDA,Santiago Peña Beltran
+32,35.0,1,DERECHA,Santiago Peña Beltran
+33,3.0,1,IZQUIERDA,Santiago Urrego Rodríguez
+33,10.0,1,IZQUIERDA,Santiago Urrego Rodríguez
+33,12.0,1,IZQUIERDA,Santiago Urrego Rodríguez
+33,24.0,1,IZQUIERDA,Santiago Urrego Rodríguez
+34,8.0,1,IZQUIERDA,Sergio Andrés López Rodríguez 
+34,12.0,2,IZQUIERDA,Sergio Andrés López Rodríguez 
+34,15.0,2,DERECHA,Sergio Andrés López Rodríguez 
+34,32.0,2,IZQUIERDA,Sergio Andrés López Rodríguez 
+34,42.0,1,IZQUIERDA,Sergio Andrés López Rodríguez 
+35,7.0,2,DERECHA,Tomas Barrios Guevara
+35,9.0,2,IZQUIERDA,Tomas Barrios Guevara
+35,25.0,2,IZQUIERDA,Tomas Barrios Guevara
+35,26.0,2,IZQUIERDA,Tomas Barrios Guevara
+35,36.0,2,IZQUIERDA,Tomas Barrios Guevara
+36,15.0,1,DERECHA,Valentina Alejandra Lopez Romero
+36,27.0,1,DERECHA,Valentina Alejandra Lopez Romero
+36,28.0,2,IZQUIERDA,Valentina Alejandra Lopez Romero
+36,33.0,2,DERECHA,Valentina Alejandra Lopez Romero
+36,41.0,1,DERECHA,Valentina Alejandra Lopez Romero
+37,2.0,2,DERECHA,Valentina Jimenez Gomez
+37,11.0,2,DERECHA,Valentina Jimenez Gomez
+37,22.0,1,IZQUIERDA,Valentina Jimenez Gomez
+37,24.0,2,DERECHA,Valentina Jimenez Gomez
+37,29.0,2,IZQUIERDA,Valentina Jimenez Gomez
+38,13.0,1,IZQUIERDA,juan miguel venegas garzón 
+38,30.0,1,DERECHA,juan miguel venegas garzón 
+38,32.0,2,DERECHA,juan miguel venegas garzón 
+38,42.0,1,DERECHA,juan miguel venegas garzón 
+39,8.0,2,DERECHA,maria jose martinez villabona 
+39,10.0,2,DERECHA,maria jose martinez villabona 
+39,16.0,2,IZQUIERDA,maria jose martinez villabona 
+39,23.0,1,IZQUIERDA,maria jose martinez villabona 
+39,39.0,1,DERECHA,maria jose martinez villabona 
+40,20.0,2,IZQUIERDA,sara juliana solano boada
+40,34.0,1,DERECHA,sara juliana solano boada
+40,38.0,1,DERECHA,sara juliana solano boada
+40,40.0,1,DERECHA,sara juliana solano boada
+40,42.0,2,DERECHA,sara juliana solano boada
