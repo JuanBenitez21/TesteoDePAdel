@@ -19,7 +19,7 @@
     "equipo": 1,
     "posicion_bd": "IZQUIERDA",
     "stable_id": 2,
-    "current_yolo_id": 6,
+    "current_yolo_id": 4,
     "bbox_reference": [
       860.705810546875,
       428.6319885253906,
@@ -47,7 +47,7 @@
     "equipo": 1,
     "posicion_bd": "DERECHA",
     "stable_id": 4,
-    "current_yolo_id": 11,
+    "current_yolo_id": 3,
     "bbox_reference": [
       995.2398681640625,
       418.02459716796875,

@@ -1,0 +1,58 @@
+{
+  "top_right": {
+    "id_jugador": 1,
+    "nombre_jugador": "Andrea Julieth Sosa Rodriguez",
+    "equipo": 1,
+    "posicion_bd": "DERECHA",
+    "stable_id": 1,
+    "current_yolo_id": 3,
+    "bbox_reference": [
+      1102.7469482421875,
+      404.66705322265625,
+      1137.8868408203125,
+      492.7403869628906
+    ]
+  },
+  "bottom_right": {
+    "id_jugador": 18,
+    "nombre_jugador": "Luis Jorge Garcia Camargo",
+    "equipo": 2,
+    "posicion_bd": "DERECHA",
+    "stable_id": 2,
+    "current_yolo_id": 2,
+    "bbox_reference": [
+      1216.609375,
+      535.7867431640625,
+      1287.3082275390625,
+      762.9806518554688
+    ]
+  },
+  "top_left": {
+    "id_jugador": 24,
+    "nombre_jugador": "Nicole Lizarazo",
+    "equipo": 1,
+    "posicion_bd": "IZQUIERDA",
+    "stable_id": 3,
+    "current_yolo_id": 4,
+    "bbox_reference": [
+      824.1900634765625,
+      411.12255859375,
+      859.162841796875,
+      498.0897521972656
+    ]
+  },
+  "bottom_left": {
+    "id_jugador": 37,
+    "nombre_jugador": "Valentina Jimenez Gomez",
+    "equipo": 2,
+    "posicion_bd": "IZQUIERDA",
+    "stable_id": 4,
+    "current_yolo_id": 1,
+    "bbox_reference": [
+      433.32373046875,
+      544.5494384765625,
+      529.5323486328125,
+      788.0907592773438
+    ]
+  }
+}
