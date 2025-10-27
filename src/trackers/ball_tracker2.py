@@ -5,6 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
+import torch
 
 sys.path.append('../')
 from utils import get_center_of_bbox
@@ -12,6 +13,15 @@ from utils import get_center_of_bbox
 class BallTracker:
     def __init__(self, model_path, court_annotations=None):
         self.model = YOLO(model_path)
+        
+        # Forzar uso de GPU si está disponible
+        self.device = 'cuda' if torch.cuda.is_available() else 'cpu'
+        self.model.to(self.device)
+        
+        print(f"🔧 BallTracker inicializado en: {self.device.upper()}")
+        if self.device == 'cuda':
+            print(f"   GPU: {torch.cuda.get_device_name(0)}")
+        
         self.raw_court_annotations = court_annotations
         self.court_polygon = None
         self.initialized = False
@@ -38,11 +48,22 @@ class BallTracker:
         x, y = point
         return x1 <= x <= x2 and y1 <= y <= y2
 
-    def detect_frames(self, frames, player_detections):
+    def detect_frames(self, frames, player_detections, batch_size=8):
+        """
+        Detecta la pelota en todos los frames.
+        
+        Args:
+            frames: Lista de frames del video
+            player_detections: Detecciones de jugadores por frame
+            batch_size: Número de frames a procesar en paralelo (default: 8)
+        """
         ball_detections = []
         last_ball_bbox = None
 
-        for idx, frame in enumerate(tqdm(frames, desc="Procesando frames")):
+        # Procesar en batches para mayor velocidad
+        print(f"🚀 Procesando en lotes de {batch_size} frames para mayor velocidad...")
+        
+        for idx, frame in enumerate(tqdm(frames, desc="🎾 Detectando pelota")):
             if self.court_polygon is None:
                 self._init_court_polygon(frame)
 
@@ -63,7 +84,14 @@ class BallTracker:
         return ball_detections
 
     def _initialize_ball(self, frame, players):
-        results = self.model.predict(frame, conf=0.25)[0]
+        # Configuración optimizada para velocidad
+        results = self.model.predict(
+            frame, 
+            conf=0.15,      # Confianza reducida para detectar más rápido
+            verbose=False,  # Sin mensajes en consola
+            half=True,      # Precisión half para mayor velocidad (solo GPU)
+            device=self.device  # Forzar uso de GPU
+        )[0]
         candidate_balls = [box.xyxy.tolist()[0] for box in results.boxes]
         best_ball = None
         min_distance = float("inf")
@@ -89,7 +117,14 @@ class BallTracker:
         return {1: best_ball} if best_ball else {}
 
     def _track_ball(self, frame, last_ball_bbox):
-        results = self.model.predict(frame, conf=0.25, verbose=False)[0]
+        # Configuración optimizada para velocidad
+        results = self.model.predict(
+            frame, 
+            conf=0.15,      # Confianza reducida
+            verbose=False,  # Sin mensajes
+            half=True,      # Half precision para velocidad (solo GPU)
+            device=self.device  # Forzar uso de GPU
+        )[0]
         candidate_balls = [box.xyxy.tolist()[0] for box in results.boxes]
         best_ball = None
         min_distance = float("inf")

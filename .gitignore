@@ -2,7 +2,21 @@
 __pycache__/
 *.py[codz]
 *$py.class
-
+# Videos - no subir archivos de vídeo
+**/videos/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.flv
+*.webm
+*.wmv
+*.m4v
+*.mpeg
+*.mpg
+*.3gp
+*.ogv
+*.ogg
 # C extensions
 *.so
 
@@ -205,3 +219,73 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# ========================================
+# PADEL VISION ANALYTICS - ARCHIVOS PESADOS
+# ========================================
+
+# Modelos YOLO pre-entrenados (muy pesados)
+*.pt
+!src/models/best_ball_detection.pt  # Excepción: modelo de pelota necesario
+
+# Entornos virtuales
+env/
+padel_light/
+.venv/
+venv/
+
+# Videos (archivos grandes)
+data/videos/**/*.mp4
+data/videos/**/*.avi
+data/videos/**/*.mov
+
+# Imágenes raw (pueden ser muchas)
+data/raw/images/
+data/raw/videos/
+
+# Stubs de detección (caches grandes, regenerables)
+stubs/*.pkl
+stubs/*.pickle
+
+# CSVs procesados (regenerables desde videos)
+data/processed/**/*.csv
+!data/processed/names/.gitkeep  # Mantener estructura de carpetas
+
+# Archivos temporales de análisis
+*.tmp
+*.temp
+output_videos/
+
+# Datos normalizados (pueden ser grandes, excepto los esenciales)
+# Mantener CSVs de BD normalizada que son pequeños
+# data/normalized/*.csv  # Comentado: estos SÍ son necesarios
+
+# Archivos específicos de Windows
+Thumbs.db
+desktop.ini
+
+# Archivos de Excel temporales
+~$*.xlsx
+~$*.csv
+
+# CANCHA CSV files (datos raw grandes)
+CANCHA*.csv
+
+# Logs de ejecución
+*.log
+logs/
+
+# Jupyter Notebook outputs (opcional, descomentar si quieres limpiarlos)
+# *.ipynb
+# Pero SÍ ignorar checkpoints
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Análisis temporal de Player_X (no versionar)
+analyze_player_x.py
+analysis_player_x_*.png
+analysis_player_x_*.txt

@@ -1,16 +1,24 @@
 import math
 import numpy as np
+import pandas as pd
 import sys
 import os
-import pandas as pd
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 import constants
+from .position_tracker import PositionBasedPlayerTracker
 
 class MatchAnalyzer:
     def __init__(self, minicourt_metadata, **kwargs):
         """
         Args:
             minicourt_metadata (list): Metadata proyectada por MiniCourt frame a frame.
+            **kwargs:
+                - fps: Frames por segundo
+                - video_duration: Duración del video
+                - total_frames: Total de frames
+                - partido_num: Número del partido (para persistencia)
+                - player_detections: Detecciones de jugadores del primer frame
+                - frame_shape: Shape del frame (height, width, channels)
         """
         self.metadata = minicourt_metadata
         self.court_width_pixels = 250   # fijo por definición del minicourt
@@ -23,6 +31,131 @@ class MatchAnalyzer:
         self.video_duration = kwargs.get("video_duration", 0)
         self.total_frames = kwargs.get("total_frames", len(minicourt_metadata))
         self.frame_duration = self.video_duration / self.total_frames if self.video_duration > 0 else 1 / self.fps
+        
+        # Sistema de persistencia por posición
+        self.partido_num = kwargs.get("partido_num", None)
+        self.position_tracker = None
+        self.use_position_tracking = self.partido_num is not None
+        self.player_detections_full = kwargs.get("player_detections", None)  # ⭐ Guardar todas
+        
+        if self.use_position_tracking:
+            print(f"\n🎯 Inicializando sistema de persistencia para partido {self.partido_num}")
+            try:
+                self.position_tracker = PositionBasedPlayerTracker(self.partido_num)
+                
+                # Inicializar desde primer frame si se proporcionan detecciones
+                frame_shape = kwargs.get("frame_shape", None)
+                
+                if self.player_detections_full and frame_shape:
+                    # Convertir detecciones del primer frame a formato dict {id: bbox}
+                    first_frame_dict = {}
+                    if len(self.player_detections_full) > 0:
+                        for player_id, bbox in self.player_detections_full[0].items():
+                            first_frame_dict[player_id] = bbox
+                    
+                    self.position_tracker.initialize_from_first_frame(
+                        first_frame_dict, 
+                        frame_shape
+                    )
+                    
+                    # Aplicar remapeo a todos los frames en normalized_metadata
+                    self._apply_position_remapping(frame_shape)
+                    
+                    self.position_tracker.print_mapping_summary()
+                
+            except Exception as e:
+                print(f"⚠️ Error al inicializar position tracker: {e}")
+                print(f"   Continuando sin sistema de persistencia...")
+                self.use_position_tracking = False
+                self.position_tracker = None
+
+    def _apply_position_remapping(self, frame_shape):
+        """
+        Aplica el remapeo basado en posiciones a todos los frames en normalized_metadata.
+        Usa las detecciones ORIGINALES de YOLO (con coordenadas del frame completo).
+        
+        IMPORTANTE: Actualiza PRIMERO los current_yolo_id del JSON antes de remapear.
+        
+        Args:
+            frame_shape: (height, width, channels) del frame
+        """
+        if not self.position_tracker or not self.player_detections_full:
+            return
+        
+        print(f"\n🔄 Aplicando remapeo de IDs basado en posiciones...")
+        print(f"   📊 Total frames a procesar: {len(self.normalized_metadata)}")
+        
+        frames_remapped = 0
+        
+        for frame_idx, frame in enumerate(self.normalized_metadata):
+            # Obtener detecciones originales de YOLO para este frame
+            if frame_idx >= len(self.player_detections_full):
+                continue
+            
+            original_detections = self.player_detections_full[frame_idx]
+            
+            # Remapear usando position tracker con las detecciones ORIGINALES
+            # ⭐ Esto actualiza automáticamente los current_yolo_id en el JSON
+            remapped = self.position_tracker.remap_detections(original_detections, frame_shape)
+            
+            # Actualizar los players en el frame con stable IDs
+            players = frame.get('players', [])
+            new_players = []
+            
+            # ⭐ MANTENER TODOS LOS JUGADORES, aunque no estén en el JSON
+            for player in players:
+                original_yolo_id = player['id']
+                
+                # Buscar si este YOLO ID está en el remapping
+                matched_stable_id = None
+                matched_info = None
+                
+                for stable_id, info in remapped.items():
+                    if info['yolo_id'] == original_yolo_id:
+                        matched_stable_id = stable_id
+                        matched_info = info
+                        break
+                
+                if matched_stable_id:
+                    # Jugador reconocido: usar stable ID y nombre
+                    new_player = dict(player)
+                    new_player['id'] = matched_stable_id
+                    new_player['original_yolo_id'] = original_yolo_id
+                    new_player['nombre'] = matched_info['nombre']
+                    new_players.append(new_player)
+                else:
+                    # Jugador NO reconocido: mantener con YOLO ID original
+                    new_player = dict(player)
+                    new_player['original_yolo_id'] = original_yolo_id
+                    new_player['nombre'] = f"Unknown_{original_yolo_id}"
+                    new_players.append(new_player)
+                    print(f"⚠️ Frame {frame_idx}: Jugador YOLO ID={original_yolo_id} no matcheó con ninguna posición")
+            
+            frame['players'] = new_players
+            
+            if len(new_players) > 0:
+                frames_remapped += 1
+        
+        print(f"   ✅ Remapeo completado: {frames_remapped}/{len(self.normalized_metadata)} frames")
+        print(f"   👥 Jugadores únicos remapeados: {len(set(p['id'] for f in self.normalized_metadata for p in f.get('players', [])))}")
+
+    
+    def get_player_name(self, player_id):
+        """
+        Obtiene el nombre del jugador basado en su ID.
+        
+        Args:
+            player_id: ID del jugador (stable ID si usa position tracking, YOLO ID si no)
+            
+        Returns:
+            str: Nombre del jugador o ID si no se encuentra
+        """
+        if self.position_tracker:
+            return self.position_tracker.get_player_name(player_id)
+        
+        return f"Player_{player_id}"
+
+
 
     def _normalize_metadata(self, metadata):
         """
@@ -428,6 +561,7 @@ class MatchAnalyzer:
                     "total_frames": frame.get("total_frames", {}),
                     "video_duration": frame.get("video_duration", {}),
                     "player_id": player_id,
+                    "player_name": self.get_player_name(player_id),  # ⭐ NOMBRE REAL DEL JUGADOR
                     "team": player_metrics.get("team"),
                     "zone": player_metrics.get("zone"),
                     "ball_position_x": ball_info.get("ball_position_x"),

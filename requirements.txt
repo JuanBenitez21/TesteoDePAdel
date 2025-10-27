@@ -1,12 +1,81 @@
-ipdb==0.13.13
-numpy==2.2.6
-opencv_contrib_python==4.10.0.84
-opencv_python==4.10.0.84
-opencv_python_headless==4.10.0.84
-pandas==2.3.1
-scipy==1.15.3
-tqdm==4.67.1
+# ========================================
+# PADEL VISION ANALYTICS - REQUIREMENTS
+# ========================================
+# Sistema de análisis de partidos de pádel con tracking de 4 jugadores
+
+# ========================================
+# CORE - Computer Vision & Deep Learning
+# ========================================
+# PyTorch (instalar manualmente con CUDA para GPU)
+# Ver README.md para instrucciones de instalación con CUDA 11.8
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# YOLO v8 para detección de jugadores y pelota
 ultralytics==8.3.153
-black
-flake8
-pytest
+
+# OpenCV para procesamiento de video
+opencv-python==4.10.0.84
+opencv-contrib-python==4.10.0.84
+opencv-python-headless==4.10.0.84
+
+# ========================================
+# DATA PROCESSING & ANALYSIS
+# ========================================
+# Pandas para DataFrames y análisis de datos
+pandas==2.3.1
+
+# NumPy para operaciones numéricas
+numpy==2.2.6
+
+# SciPy para cálculos científicos (distancias euclidianas)
+scipy==1.15.3
+
+# ========================================
+# VISUALIZATION
+# ========================================
+# Matplotlib para gráficos y visualizaciones
+matplotlib>=3.7.0
+
+# ========================================
+# UTILITIES
+# ========================================
+# tqdm para barras de progreso
+tqdm==4.67.1
+
+# ipdb para debugging (opcional)
+ipdb==0.13.13
+
+# ========================================
+# DEVELOPMENT TOOLS (OPCIONAL)
+# ========================================
+# Black para formateo de código
+black>=23.0.0
+
+# Flake8 para linting
+flake8>=6.0.0
+
+# Pytest para testing
+pytest>=7.0.0
+
+# Jupyter para notebooks interactivos
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# ========================================
+# NOTAS DE INSTALACIÓN
+# ========================================
+# 
+# 1. Para GPU (CUDA 11.8 - Recomendado para RTX 3070):
+#    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#    pip install -r requirements.txt
+#
+# 2. Para CPU (más lento):
+#    pip install -r requirements.txt
+#
+# 3. Librerías estándar de Python (NO requieren instalación):
+#    - json, os, sys, pickle, pathlib, typing, math, glob, datetime
+#
+# 4. Verificar instalación:
+#    python -c "import torch; print(f'CUDA: {torch.cuda.is_available()}')"

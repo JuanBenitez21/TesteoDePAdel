@@ -1,0 +1,58 @@
+{
+  "bottom_left": {
+    "id_jugador": 18,
+    "nombre_jugador": "Luis Jorge Garcia Camargo",
+    "equipo": 2,
+    "posicion_bd": "IZQUIERDA",
+    "stable_id": 1,
+    "current_yolo_id": 2,
+    "bbox_reference": [
+      468.0277099609375,
+      555.835693359375,
+      540.8626708984375,
+      763.0784301757812
+    ]
+  },
+  "top_left": {
+    "id_jugador": 24,
+    "nombre_jugador": "Nicole Lizarazo",
+    "equipo": 1,
+    "posicion_bd": "IZQUIERDA",
+    "stable_id": 2,
+    "current_yolo_id": 4,
+    "bbox_reference": [
+      860.705810546875,
+      428.6319885253906,
+      892.0150756835938,
+      505.4810485839844
+    ]
+  },
+  "bottom_right": {
+    "id_jugador": 26,
+    "nombre_jugador": "Nikol sofia avendaño",
+    "equipo": 2,
+    "posicion_bd": "DERECHA",
+    "stable_id": 3,
+    "current_yolo_id": 1,
+    "bbox_reference": [
+      1201.989501953125,
+      547.7673950195312,
+      1295.467041015625,
+      810.4515991210938
+    ]
+  },
+  "top_right": {
+    "id_jugador": 36,
+    "nombre_jugador": "Valentina Alejandra Lopez Romero",
+    "equipo": 1,
+    "posicion_bd": "DERECHA",
+    "stable_id": 4,
+    "current_yolo_id": 3,
+    "bbox_reference": [
+      995.2398681640625,
+      418.02459716796875,
+      1045.5711669921875,
+      506.8279724121094
+    ]
+  }
+}
